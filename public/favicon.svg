@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#B91C1C"/>
+  <path d="M32 14 L52 50 H12 Z" fill="#FDE68A" stroke="#7F1D1D" stroke-width="1.5"/>
+  <circle cx="32" cy="36" r="6" fill="#7F1D1D"/>
+  <text x="50%" y="92%" text-anchor="middle" font-size="9" fill="#FEE2E2" font-family="serif">MLN122</text>
+</svg>
