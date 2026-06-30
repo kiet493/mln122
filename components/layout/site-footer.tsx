@@ -41,15 +41,11 @@ export function SiteFooter() {
           <ul className="space-y-2">
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4" />
-              contact@marxlens.app
+              ngoanhkiet138@gmail.com
             </li>
             <li className="flex items-center gap-2">
               <Github className="h-4 w-4" />
-              github.com/marxlens
-            </li>
-            <li className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-primary" />
-              Phân tích bằng AI
+              https://github.com/kiet493/mln122 
             </li>
           </ul>
         </div>

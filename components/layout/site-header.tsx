@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Sparkles, Menu, X, GraduationCap, ChevronDown, BookMarked, Bookmark, Settings, History, BrainCircuit } from "lucide-react";
+import { Sparkles, Menu, X, GraduationCap, ChevronDown, BookMarked, Bookmark, History, BrainCircuit } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -23,7 +23,6 @@ const MORE_NAV: { label: string; href: string; icon: React.ComponentType<{ class
   { label: "Lịch sử", href: "/history", icon: History },
   { label: "Quiz & Flashcards", href: "/quiz", icon: BookMarked },
   { label: "Bookmarks", href: "/bookmarks", icon: Bookmark },
-  { label: "Cài đặt", href: "/settings", icon: Settings },
 ];
 
 export function SiteHeader() {

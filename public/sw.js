@@ -8,7 +8,7 @@ const STATIC_ASSETS = [
   '/reflection',
   '/quiz',
   '/flashcards',
-  '/settings',
+  '/bookmarks',
   '/manifest.json',
   '/favicon.svg',
 ];

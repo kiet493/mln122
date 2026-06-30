@@ -15,5 +15,4 @@ export const NAV_ITEMS = [
   { label: "Suy ngẫm", href: "/reflection" },
   { label: "Quiz", href: "/quiz" },
   { label: "Bookmarks", href: "/bookmarks" },
-  { label: "Cài đặt", href: "/settings" },
 ];
