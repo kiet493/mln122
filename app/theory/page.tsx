@@ -9,7 +9,7 @@ import type { TheoryModule } from "@/types";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
-export default function TheoryOverviewPage() {
+function TheoryContent() {
   const [modules, setModules] = useState<TheoryModule[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -81,4 +81,8 @@ export default function TheoryOverviewPage() {
       </section>
     </>
   );
+}
+
+export default function TheoryOverviewPage() {
+  return <TheoryContent />;
 }
