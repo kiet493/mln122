@@ -21,7 +21,7 @@ MarxLens là website hỗ trợ sinh viên học **Kinh tế Chính trị Mác -
 - [Lucide React](https://lucide.dev/)
 - [Zustand](https://github.com/pmndrs/zustand) cho state quản lý (analysis, auth, reflection)
 - [Firebase](https://firebase.google.com/) - Auth + Firestore
-- [Google Gemini](https://ai.google.dev/) (gemini-1.5-flash-002 default) gọi qua REST thuần
+- [Groq](https://console.groq.com) (llama-3.3-70b-versatile, primary) + [Google Gemini](https://ai.google.dev/) (fallback) qua REST thuần
 
 ## Cấu trúc thư mục
 
@@ -45,7 +45,7 @@ marxlens/
 │   ├── common/                   # TopicCard, PageHero, Markdown, Toast...
 │   └── layout/                   # Header, Footer, UserMenu, AuthBootstrap
 ├── services/
-│   ├── gemini.service.ts         # Gọi Gemini REST
+│   ├── ai.service.ts             # Unified AI service (Groq + Gemini)
 │   ├── firestore.service.ts      # CRUD analyses, reflections
 │   └── auth.service.ts           # Đăng nhập Firebase
 ├── lib/
@@ -76,9 +76,16 @@ npm install
 4. Tạo **Web app** và sao chép config.
 5. (Tuỳ chọn) bật **Firebase Admin SDK** nếu muốn gọi từ phía server.
 
-### 3. Tạo API key Gemini
+### 3. Tạo API key AI
 
-1. Vào [Google AI Studio](https://aistudio.google.com/app/apikey).
+**Khuyến nghị: Groq** (miễn phí, nhanh, không giới hạn quota)
+
+1. Vào [console.groq.com/keys](https://console.groq.com/keys)
+2. Tạo API key mới và copy.
+
+**Fallback: Google Gemini**
+
+1. Vào [Google AI Studio](https://aistudio.google.com/app/apikey)
 2. Tạo API key mới và copy.
 
 ### 4. Cấu hình `.env.local`
@@ -93,11 +100,11 @@ NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=...
 NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=...
 NEXT_PUBLIC_FIREBASE_APP_ID=...
 
-# Tuỳ chọn - chỉ cần nếu muốn dùng server SDK
-FIREBASE_ADMIN_PROJECT_ID=
-FIREBASE_ADMIN_CLIENT_EMAIL=
-FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+# AI Provider (Groq khuyến nghị - nhanh, rẻ, không quota)
+GROQ_API_KEY=gsk_...
+GROQ_MODEL=llama-3.3-70b-versatile
 
+# Gemini là fallback nếu Groq không có
 GEMINI_API_KEY=...
 GEMINI_MODEL=gemini-2.0-flash
 ```

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useAuthStore } from "@/store";
+import { useAuthStore, useAnalysisStore } from "@/store";
 import { listUserAnalyses } from "@/services/firestore.service";
 
 export function useAnalysisHistory() {
