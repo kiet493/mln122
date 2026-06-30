@@ -29,7 +29,7 @@ export function AnalyzeResultPanel({ result, loading }: AnalyzeResultPanelProps)
       <div className="rounded-lg border border-dashed bg-muted/30 p-8 text-center text-sm text-muted-foreground">
         <Sparkles className="mx-auto h-8 w-8 text-primary/70" />
         <p className="mt-3">Kết quả phân tích sẽ hiển thị ở đây.</p>
-        <p className="mt-1">Nhập câu hỏi rồi nhấn <strong>Phân tích với Gemini</strong>.</p>
+        <p className="mt-1">Nhập câu hỏi rồi nhấn <strong>Phân tích với AI</strong>.</p>
       </div>
     );
   }
@@ -37,7 +37,7 @@ export function AnalyzeResultPanel({ result, loading }: AnalyzeResultPanelProps)
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
-        <CardTitle className="text-base">Phân tích của Gemini</CardTitle>
+        <CardTitle className="text-base">Phân tích AI</CardTitle>
         <CopyButton value={result} />
       </CardHeader>
       <CardContent>

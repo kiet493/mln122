@@ -14,7 +14,7 @@ export function SiteFooter() {
           </div>
           <p className="mt-3 text-sm text-muted-foreground max-w-sm">
             MarxLens hỗ trợ sinh viên học Kinh tế chính trị Mác - Lênin (MLN122) với
-            phân tích từ Google Gemini, lý thuyết & tình huống Việt Nam.
+            phân tích bằng AI, lý thuyết & tình huống Việt Nam.
           </p>
         </div>
 
@@ -49,7 +49,7 @@ export function SiteFooter() {
             </li>
             <li className="flex items-center gap-2">
               <Sparkles className="h-4 w-4 text-primary" />
-              Phân tích bằng Gemini 1.5 Flash
+              Phân tích bằng AI
             </li>
           </ul>
         </div>

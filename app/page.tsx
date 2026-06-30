@@ -9,6 +9,10 @@ import {
   NotebookPen,
   ShieldCheck,
   Users,
+  BookMarked,
+  Target,
+  Flame,
+  Bookmark,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +25,13 @@ const FEATURES = [
     icon: Sparkles,
     title: "Phân tích AI tức thì",
     description:
-      "Câu trả lời có cấu trúc theo 4 phần cho mỗi tình huống MLN122 từ Gemini 1.5 Flash.",
+      "Câu trả lời có cấu trúc theo 4 phần cho mỗi tình huống MLN122.",
+  },
+  {
+    icon: BookMarked,
+    title: "Quiz & Flashcards",
+    description:
+      "Ôn tập với câu hỏi trắc nghiệm theo chương và flashcards cho các khái niệm quan trọng.",
   },
   {
     icon: BookOpen,
@@ -30,10 +40,22 @@ const FEATURES = [
       "Các chương Mác - Lênin được hệ thống hoá kèm thuật ngữ - định nghĩa.",
   },
   {
+    icon: Target,
+    title: "Theo dõi tiến độ",
+    description:
+      "Streak học tập, đánh dấu chương đã đọc và mở khóa achievements.",
+  },
+  {
     icon: Compass,
     title: "Tình huống Việt Nam hoá",
     description:
       "Tình huống gắn với thực tiễn Việt Nam: kinh tế thị trường, đổi mới, hội nhập.",
+  },
+  {
+    icon: Bookmark,
+    title: "Bookmark & Suy ngẫm",
+    description:
+      "Lưu lại bài học yêu thích và chia sẻ suy ngẫm cùng cộng đồng.",
   },
   {
     icon: History,
@@ -47,9 +69,9 @@ const FEATURES = [
       "Đăng nhập Firebase để đồng bộ lịch sử học tập lên Firestore cá nhân.",
   },
   {
-    icon: NotebookPen,
-    title: "Suy ngẫm cá nhân",
-    description: "Không gian ghi chép suy ngẫm và tự học dành cho sinh viên.",
+    icon: Flame,
+    title: "Streak học tập",
+    description: "Xây dựng thói quen học tập hàng ngày với streak và achievements.",
   },
 ];
 
@@ -69,13 +91,13 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-muted-foreground">
               MarxLens giúp sinh viên tiếp cận các khái niệm cốt lõi, làm rõ tình huống
-              và tự học bằng Google Gemini - tất cả trong một giao diện lấy cảm hứng từ
+              và tự học bằng AI - tất cả trong một giao diện lấy cảm hứng từ
               phong cách học thuật Mác - Lênin.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button asChild size="lg">
                 <Link href="/analyze" className="gap-2">
-                  <Sparkles className="h-4 w-4" /> Phân tích với Gemini
+                  <Sparkles className="h-4 w-4" /> Phân tích với AI
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
@@ -96,7 +118,7 @@ export default function HomePage() {
               </div>
               <div>
                 <dt className="text-muted-foreground">Mô hình</dt>
-                <dd className="mt-1 text-2xl font-semibold tracking-tight">Gemini</dd>
+                <dd className="mt-1 text-2xl font-semibold tracking-tight">AI</dd>
               </div>
             </dl>
           </div>
@@ -158,15 +180,25 @@ export default function HomePage() {
       </section>
 
       <section className="container py-16">
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="flex items-end justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold tracking-tight">
+              Tính năng nổi bật
+            </h2>
+            <p className="mt-2 text-muted-foreground">
+              Công cụ học tập toàn diện cho môn MLN122
+            </p>
+          </div>
+        </div>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
-            <Card key={f.title} className="bg-card/60">
-              <CardHeader>
-                <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary">
+            <Card key={f.title} className="group hover:border-primary/50 transition-all duration-200">
+              <CardHeader className="pb-3">
+                <span className="grid h-10 w-10 place-items-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
                   <f.icon className="h-5 w-5" />
                 </span>
                 <CardTitle className="mt-3 text-base">{f.title}</CardTitle>
-                <CardDescription>{f.description}</CardDescription>
+                <CardDescription className="line-clamp-2">{f.description}</CardDescription>
               </CardHeader>
             </Card>
           ))}

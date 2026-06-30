@@ -29,6 +29,7 @@ export interface CaseStudy {
 }
 
 export interface TheoryModule {
+  id: string;
   slug: string;
   title: string;
   chapter: number;
@@ -37,10 +38,16 @@ export interface TheoryModule {
   sections: { heading: string; body: string }[];
 }
 
+export type HistoryCategory = "theory" | "revolution" | "vietnam" | "economics";
+
 export interface HistoryEntry {
+  id: string;
   year: string;
   title: string;
   excerpt: string;
+  category: HistoryCategory;
+  content: string;
+  relatedIds?: string[];
 }
 
 export interface AnalysisResult {
@@ -69,4 +76,66 @@ export interface UserProfile {
   email: string | null;
   displayName: string | null;
   photoURL?: string | null;
+  role?: "admin" | "user";
+}
+
+// Progress tracking types
+export type AchievementId =
+  | "first_analysis"
+  | "ten_analyses"
+  | "fifty_analyses"
+  | "first_reflection"
+  | "five_reflections"
+  | "all_chapters_read"
+  | "streak_3"
+  | "streak_7"
+  | "streak_30"
+  | "quiz_perfect"
+  | "flashcard_master";
+
+export interface Achievement {
+  id: AchievementId;
+  title: string;
+  description: string;
+  icon: string;
+  unlockedAt?: number;
+}
+
+export interface UserProgress {
+  readChapters: string[];
+  completedQuizzes: { chapter: string; score: number }[];
+  streakDays: number;
+  lastActiveDate: string;
+  totalAnalyses: number;
+  totalReflections: number;
+  achievements: Achievement[];
+  weeklyActivity: { date: string; count: number }[];
+}
+
+export interface FlashcardData {
+  id: string;
+  chapter: string;
+  front: string;
+  back: string;
+  difficulty: "easy" | "medium" | "hard";
+  nextReview?: number;
+  reviewCount: number;
+}
+
+export interface QuizQuestion {
+  id: string;
+  chapter?: string;
+  question: string;
+  options: string[];
+  correctIndex: number | number[];
+  explanation: string;
+  difficulty?: "easy" | "medium" | "hard";
+  multiSelect?: boolean;
+}
+
+export interface Bookmark {
+  id: string;
+  type: "theory" | "case" | "history" | "flashcard";
+  refId: string;
+  createdAt: number;
 }
